@@ -35,6 +35,8 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local langs = {"c", "lua", "vim", "vimdoc", "query", "python", "javascript", "puppet"}
+
 require("lazy").setup({
   ----------------
   --  Required  --
@@ -198,10 +200,10 @@ require("lazy").setup({
     build = ':TSUpdate',
     config = function()
       require('nvim-treesitter').setup({
-        ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "python", "javascript" },
+        ensure_installed = langs,
       })
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "c", "lua", "vim", "vimdoc", "query", "python", "javascript" },
+        pattern = langs,
         callback = function()
           vim.treesitter.start()
         end,
