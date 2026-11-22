@@ -195,23 +195,16 @@ require("lazy").setup({
   },
   { "nvim-treesitter/nvim-treesitter",
     version = false,
-    build = function()
-      require("nvim-treesitter.install").update({ with_sync = true })
-    end,
+    build = ':TSUpdate',
     config = function()
-      require("nvim-treesitter.configs").setup({
+      require('nvim-treesitter').setup({
         ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "python", "javascript" },
-        auto_install = false,
-        highlight = { enable = true, additional_vim_regex_highlighting = false },
-        incremental_selection = {
-          enable = true,
-          keymaps = {
-            init_selection = "<C-n>",
-            node_incremental = "<C-n>",
-            scope_incremental = "<C-s>",
-            node_decremental = "<C-m>",
-          }
-        }
+      })
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = { "c", "lua", "vim", "vimdoc", "query", "python", "javascript" },
+        callback = function()
+          vim.treesitter.start()
+        end,
       })
     end
   },

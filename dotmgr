@@ -25,6 +25,16 @@ DST_DIR=$(readlink -f ${DOTMGR_DST:-$HOME})
 SC_DIR="${DST_DIR}/.config/ff_dotmgr"
 SC_MODS_LIST="${SC_DIR}/changes.txt"
 
+# Magic Strings
+## Symlink Indicator Filenames
+### Parent Dir Filename
+S_NAMEOF_LINK_PARENT_DIR='.dir'
+### Sibling Directories
+S_NAMEOF_LINK_SIBLING_DIRS='.dirs'
+### Sibling Files
+S_NAMEOF_LINK_SIBLING_FILES='.files'
+
+
 function main() {
     # if [[ $# -eq 0 ]]; then
     #     echo "No search terms were provided."
@@ -40,24 +50,25 @@ function main() {
     echo "SC_MODS_LIST: ${SC_MODS_LIST}"
 
     readarray -d '' t_dir < \
-        <(find "${SRC_DIR}" -type f -name '.dir' -print0)
+        <(find "${SRC_DIR}" -type f -name "${S_NAMEOF_LINK_PARENT_DIR}" -print0)
     readarray -d '' t_file < \
-        <(find "${SRC_DIR}" -type f -name '.dirs' -print0)
+        <(find "${SRC_DIR}" -type f -name "${S_NAMEOF_LINK_SIBLING_DIRS}" -print0)
     readarray -d '' t_files < \
-        <(find "${SRC_DIR}" -type f -name '.files' -print0)
+        <(find "${SRC_DIR}" -type f -name "${S_NAMEOF_LINK_SIBLING_FILES}" -print0)
 
     # echo $t_dir # test sync
     # echo $t_dirs
     # echo $t_files
 
     for src_path in "${t_dir[@]}"; do
+	printf ".\n"
         tmp_path=`echo ${src_path} \
             | awk -F"${SRC_DIR}/" '{print $2}' \
             | awk -F'/.dir' '{print $1}'`
         dst_path="${DST_DIR}/${tmp_path}"
-        echo $path
-        echo $src_path
-        echo $dst_path
+        printf "path: %s\n" $path
+        printf "src_path: %s\n" $src_path
+        echo "dst_path: %s\n" $dst_path
         if [ -d ${dst_path} ]; then
             echo "  this path exists"
         fi
