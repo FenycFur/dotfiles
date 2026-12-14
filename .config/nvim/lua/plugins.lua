@@ -117,12 +117,12 @@ require("lazy").setup({
       require('mason').setup()
       local mason_lspconfig = require 'mason-lspconfig'
       mason_lspconfig.setup {
-        ensure_installed = { "pyright" }
+        ensure_installed = { "basedpyright" }
       }
 
       -- New API using vim.lsp.config instead of require("lspconfig")
-      vim.lsp.config.pyright = {
-        cmd = { "pyright-langserver", "--stdio" },
+      vim.lsp.config.basedpyright = {
+        cmd = { "basedpyright-langserver", "--stdio" },
         filetypes = { "python" },
         root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", ".git" },
         capabilities = capabilities,
@@ -132,7 +132,7 @@ require("lazy").setup({
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "python",
         callback = function()
-          vim.lsp.enable("pyright")
+          vim.lsp.enable("basedpyright")
         end,
       })
     end

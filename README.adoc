@@ -1,0 +1,92 @@
+= dotfiles
+
+My personal Linux config: zsh, Neovim, tmux, Zellij and Ghostty, plus a few helper scripts and a patched font.
+
+toc::[]
+
+== Highlights
+
+=== zsh
+
+* `init.sh` wires everything together.
+* Custom prompt theme loaded through `promptinit` (`zfunc/prompt_fenyc_setup`).
+* Terminal-aware keybinds for plain terminals/PuTTY, WezTerm and VS Code.
+* fzf key bindings and completion come pre-bundled, from a time when my
+  machine didn't get these installed alongside fzf.
+* `cd` is replaced with https://github.com/ajeetdsouza/zoxide[zoxide] when
+  zoxide is present.
+* `vim` opens `nvim`.
+
+=== Scripts
+
+`search [-l <location>] <term>`::
+grep through these dotfiles.
+
+`s_notes`::
+Fuzzy-find in an Obsidian notes folder with fzf.
+
+`templates/bash_script`, `templates/bash_script.advanced`::
+Starting points for new scripts (nothing fancy).
+
+=== Neovim
+
+Plugins via lazy.nvim.
+
+=== tmux
+
+* Preferred over zellij (whose config is kept for some.. reason).
+* Vi copy mode, mouse on, windows/panes numbered from 1.
+* New windows and splits open in the current pane's directory.
+* `prefix + r` reloads the config.
+* *Theme generator:* themes are YAML files rendered through an ERB template
+  into `style.conf`. If you're inside tmux, it reloads automatically.
++
+[source,sh]
+----
+~/.config/tmux/scripts/theme.rb list             # available themes
+~/.config/tmux/scripts/theme.rb generate frieren # build + apply a theme
+----
++
+Bundled themes: `frieren`, `cyberpunk`, `ultraviolet`.
+
+== Requirements
+
+Core:: `zsh`, `git`, `neovim`, `tmux`
+Recommended:: `fzf`, `ripgrep`, `zoxide`, `ruby` (for the tmux theme script),
+`xclip`, a https://www.nerdfonts.com/[Nerd Font] such as FireCode, and
+Ghostty or Zellij if you use them
+
+== Installation
+
+NOTE: `dotmgr` is still being written and is non-functional.
+
+[source,sh]
+----
+git clone https://github.com/FenycFur/dotfiles ~/Documents/dotfiles
+cd ~/Documents/dotfiles
+
+ln -s "$PWD/.zshrc"          ~/.zshrc
+ln -s "$PWD/.config/zsh"     ~/.config/zsh
+ln -s "$PWD/.zshenv          ~/.zshenv
+ln -s "$PWD/.config/nvim"    ~/.config/nvim
+ln -s "$PWD/.config/tmux"    ~/.config/tmux
+ln -s "$PWD/.config/systemd/user/<something> ~/.config/systemd/user/<something>
+----
+
+Link `.config/ghostty`, `.config/zellij` and `.gitconfig` the same way if you
+want them.
+
+Then generate a tmux theme (`theme.rb generate <name>`) so `style.conf`
+matches your choice, and install the font:
+
+[source,sh]
+----
+mkdir -p ~/.local/share/fonts && cp fonts/FenycFontPatch.ttf ~/.local/share/fonts/
+fc-cache -f
+----
+
+The `search` script expects the repo at `~/Documents/dotfiles`.
+
+== Notes
+
+Some of this is machine-specific and some scripts are for my own infrastructure.
