@@ -16,6 +16,11 @@ alias clip='xclip -selection clipboard'
 if check_command "zoxide"; then
     eval "$(zoxide init zsh)";
     alias cd='z';
+else
+    zlog -w 'zoxide is not installed.'
+    if ! check_command "rustup"; then
+        zlog -w 'Missing application: rustup'
+    fi
 fi;
 
 # git setup for maintaining dotfiles

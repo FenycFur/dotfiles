@@ -1,4 +1,5 @@
 # https://superuser.com/questions/1840395/complete-overview-of-bash-and-zsh-startup-files-sourcing-order
+# .zshenv -> .zprofile -> .zshrc -> .zlogin -> .zlogout
 
 # zoxide
 path+=("/home/$USER/.local/bin")

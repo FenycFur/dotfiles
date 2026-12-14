@@ -37,7 +37,8 @@ elif [ ${TERM_PROGRAM} = 'WezTerm' ]; then
     bindkey "^[[F" end-of-line
     ;
 else
-    echo Using VSCode
+    # echo Using VSCode
+    # applies to native linux TTYs
     bindkey "^[[D" backward-char
     bindkey "^[[C" forward-char
     bindkey "^[[1;5D" backward-word

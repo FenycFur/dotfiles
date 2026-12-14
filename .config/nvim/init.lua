@@ -5,6 +5,8 @@ math.randomseed(os.time())
 require("local_debug")
 -- general configurations
 require("options")
+-- mapping well-known suffixes to real filetypes
+require("filetype")
 -- load plugins
 require ("plugins")
 -- Notify
