@@ -42,7 +42,8 @@
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
-mouse-scroll-multiplier=1
+# precision = touchpad (FW13 high-res), discrete = notched mouse wheel
+mouse-scroll-multiplier = precision:0.3,discrete:1
 
 font-family = "CaskaydiaCove Nerd Font Mono"
 # font-family = "JetBrains Mono NL Light"

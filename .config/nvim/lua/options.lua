@@ -43,23 +43,7 @@ vim.opt.foldenable = false
 -- -- Scroll Speed
 opt.mousescroll = "ver:1,hor:1"
 
---[[
-vim.g.clipboard = {
-    name = 'wl-clipboard',
-    copy = {}
-}
---]]
-
---[[
-vim.g.clipboard = {
-    name = 'OSC 52',
-    copy = {
-        ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
-        ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
-    },
-    paste  = {
-        ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
-        ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
-    },
-}
---]]
+-- Search
+-- -- Ignore case
+opt.ignorecase = true
+opt.smartcase = true

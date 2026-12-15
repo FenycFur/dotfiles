@@ -26,7 +26,8 @@ export GCM_CREDENTIAL_STORE=gpg
 setopt histignorealldups sharehistory
 
 #EDITOR=/opt/nvim-linux64/bin/nvim
-EDITOR=/usr/local/bin/nvim
+export EDITOR=/usr/bin/nvim
+export VISUAL=/usr/bin/nvim
 source $ZSH_C/zsh_init.zsh # contains compinit, promptinit
 source $ZSH_C/zsh_completion.sh
 source $ZSH_C/prompt.zsh
@@ -34,6 +35,7 @@ source $ZSH_C/scripts/env_mgmt.sh
 source $ZSH_C/aliases.sh
 source $ZSH_C/keybinds.sh
 source $ZSH_C/nginx_shortcuts.sh
+source $ZSH_C/ssh.sh
 
 # Change python binary to user-manageable copy.
 # source $ZSH_C/scripts/python_venv.sh
