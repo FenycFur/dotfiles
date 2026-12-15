@@ -2,25 +2,25 @@
 # Search through zsh configuration
 
 # Strings
+# Change when your dotfiles repo location moves
+SEARCH_ROOT="${HOME}/Documents/dotfiles"
+SEARCH_SUBDIR_DEFAULT=".config/zsh"
+#
 USAGE="search [-l|--location <location>] <search_term>
 
 Search Term:
 - When <search_term> has no capital chars, rg searches without case sensitivity.
 - Limit of one search term.
 Location:
-- Exclude to search hardcoded search_root (\$HOME/Documents/dotfiles).
+- Exclude to search hardcoded search path: ${SEARCH_ROOT}/$SEARCH_SUBDIR_DEFAULT}
 - Include to search within .config/<location> sub-directory.
-- When passed '.', searches the hardcoded search_root.
+- '.', searches the hardcoded SEARCH_ROOT: ${SEARCH_ROOT}
 "
 
 function main() {
     # Exit on error
     set -e
     # Search
-    ## Root search dir
-    local search_root="$HOME/Documents/dotfiles"
-    ## Search subdir
-    local location="zsh"
     # rg args
     # If repurposing to search .config, you may need to add '--follow' to traverse symlinks.
     local rg_args=()
@@ -56,10 +56,15 @@ function main() {
     done
 
     # Allow searching through all dotfiles.
-    if [[ "${location}" == "." ]]; then
-        local rg_search="${search_root}"
+    if [[ -z ${location} ]]; then
+        # location is not provided
+        local rg_search="${SEARCH_ROOT}/${SEARCH_SUBDIR_DEFAULT}"
+    elif [[ "${location}" == "." ]]; then
+        local rg_search="${SEARCH_ROOT}"
+        rg_args+=("--glob=!.git")
     else
-        local rg_search="${search_root}/.config/${location}"
+        # location is provided
+        local rg_search="${SEARCH_ROOT}/.config/${location}"
     fi
 
     # You can only supply a single search string
