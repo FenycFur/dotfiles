@@ -6,7 +6,7 @@ alias grep='grep --color'
 alias ls='ls --color=auto --group-directories-first'
 alias oldvim="command vim"
 alias vim='nvim'
-alias clip='xclip -selection clipboard'
+clip() { wl-copy < $1 }
 #alias python3='python3.10'
 #alias pip3='pip3.10'
 

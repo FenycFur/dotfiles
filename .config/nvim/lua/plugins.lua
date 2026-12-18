@@ -196,12 +196,11 @@ require("lazy").setup({
     end
   },
   { "nvim-treesitter/nvim-treesitter",
-    version = false,
+    branch = "main",
+    lazy = false,
     build = ':TSUpdate',
     config = function()
-      require('nvim-treesitter').setup({
-        ensure_installed = langs,
-      })
+      require('nvim-treesitter').install(langs)
       vim.api.nvim_create_autocmd("FileType", {
         pattern = langs,
         callback = function()
